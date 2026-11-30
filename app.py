@@ -12,6 +12,8 @@ STYLE = """
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+<meta name="google-site-verification" content="sd0xquY7PhwEy6BBhZsSGWToDBp7_GAUCFHvxWJHaNc" />
+
 <title>Sri Guru Jyothishya | Pandit Santhosh Bhatt</title>
 
 <meta name="description" content="Sri Guru Jyothishya - Astrology consultation and traditional guidance by Pandit Santhosh Bhatt. Contact us for enquiries.">
@@ -164,7 +166,6 @@ def home():
     content = """
     <section>
         <h2>Welcome to Sri Guru Jyothishya</h2>
-
         <h3>ಶ್ರೀ ಗುರು ಜ್ಯೋತಿಷ್ಯ ಸೇವೆಗೆ ಸ್ವಾಗತ</h3>
 
         <p>
@@ -242,7 +243,6 @@ def home():
         <h2>ಗ್ರಾಹಕರ ಸಂತೋಷದ ಅನುಭವಗಳು</h2>
 
         <div class="success-card">
-
             <h2>🙏 1 Lakh+ People Helped</h2>
 
             <p>
@@ -259,13 +259,10 @@ def home():
                 ಜನರಿಗೆ ಅವರ ಜೀವನದ ಸಮಸ್ಯೆಗಳಲ್ಲಿ
                 ಸಹಾಯ ಮತ್ತು ಮಾರ್ಗದರ್ಶನ ನೀಡಿದ್ದಾರೆ.
             </p>
-
         </div>
 
         <div class="success-card">
-
             <h3>🙏 A Customer-Shared Experience</h3>
-
             <h3>ಗ್ರಾಹಕರು ಹಂಚಿಕೊಂಡ ಅನುಭವ</h3>
 
             <p>
@@ -287,7 +284,6 @@ def home():
             <p>
                 <em>Shared by a customer.</em>
             </p>
-
         </div>
     </section>
 
@@ -295,9 +291,7 @@ def home():
         <h2>Contact Us | ಸಂಪರ್ಕಿಸಿ</h2>
 
         <p><strong>Pandit Santhosh Bhatt</strong></p>
-
         <p>Phone: 9901005534</p>
-
         <p>ಜ್ಯೋತಿಷ್ಯ ಸಲಹೆಗಾಗಿ ಸಂಪರ್ಕಿಸಿ.</p>
 
         <a class="button whatsapp"
