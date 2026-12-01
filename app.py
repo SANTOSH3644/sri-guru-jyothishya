@@ -1,4 +1,5 @@
-from flask import Flask, render_template_string
+from flask import Flask, render_template_string, request, redirect
+from urllib.parse import quote
 
 app = Flask(__name__)
 
@@ -12,82 +13,77 @@ STYLE = """
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<meta name="google-site-verification" content="sd0xquY7PhwEy6BBhZsSGWToDBp7_GAUCFHvxWJHaNc" />
+<meta name="google-site-verification"
+content="sd0xquY7PhwEy6BBhZsSGWToDBp7_GAUCFHvxWJHaNc" />
 
 <title>Sri Guru Jyothishya | Pandit Santhosh Bhatt</title>
 
-<meta name="description" content="Sri Guru Jyothishya - Astrology consultation and traditional guidance by Pandit Santhosh Bhatt. Contact us for enquiries.">
+<meta name="description"
+content="Sri Guru Jyothishya offers traditional astrology consultation, Kundali matching, horoscope reading and personal guidance by Pandit Santhosh Bhatt.">
 
 <style>
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
     margin: 0;
     font-family: Arial, sans-serif;
     color: #593600;
-    background:
-        linear-gradient(rgba(255,244,220,0.88),
-                        rgba(255,244,220,0.88)),
-        url('/static/Raghavendra.jpeg');
-    background-size: cover;
-    background-position: center;
-    background-attachment: fixed;
+    background: #fff8e8;
 }
 
 header {
-    background: #8b4513;
+    background: linear-gradient(135deg,#65300d,#a86619);
     color: white;
     text-align: center;
-    padding: 25px 10px;
+    padding: 28px 12px;
 }
 
-header h1 {
-    margin: 8px;
-}
+header h1 { margin: 8px; }
 
 nav {
     background: #af8700;
-    padding: 14px;
+    padding: 15px 8px;
     text-align: center;
 }
 
 nav a {
+    display: inline-block;
     color: white;
     text-decoration: none;
-    margin: 8px;
+    margin: 6px 10px;
     font-weight: bold;
+}
+
+.hero {
+    text-align: center;
+    padding: 25px 15px;
+    background: #fff0ca;
+}
+
+.hero img {
+    width: 100%;
+    max-width: 850px;
+    border-radius: 15px;
+    border: 4px solid #c49a32;
 }
 
 section {
     padding: 25px;
-    margin: 20px 15px;
-    background: rgba(255,244,220,0.95);
+    margin: 20px auto;
+    max-width: 1050px;
+    background: #fffdf6;
+    border: 1px solid #d7b35b;
     border-radius: 12px;
-    border: 1px solid #c49a32;
 }
 
-h2 {
-    color: #8b4513;
-}
+h2 { color: #8b4513; }
 
 .service {
-    background: #fffaf0;
+    background: #fff8e8;
     border: 1px solid #d2a64a;
     border-radius: 10px;
     padding: 18px;
     margin: 12px 0;
-}
-
-.success-card {
-    max-width: 700px;
-    margin: 15px 0;
-    padding: 22px;
-    background: #fff8e7;
-    border: 2px solid #af8700;
-    border-radius: 12px;
-    text-align: left;
 }
 
 .button {
@@ -99,16 +95,27 @@ h2 {
     border-radius: 7px;
     text-decoration: none;
     font-weight: bold;
+    border: none;
+    cursor: pointer;
 }
 
-.whatsapp {
-    background: #218c43;
+.whatsapp { background: #218c43; }
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0 16px;
+    border: 1px solid #c49a32;
+    border-radius: 7px;
+    font-size: 16px;
 }
+
+label { font-weight: bold; }
 
 footer {
     background: #593600;
     color: white;
-    padding: 20px;
+    padding: 22px;
     text-align: center;
 }
 
@@ -117,15 +124,9 @@ footer a {
     margin: 8px;
 }
 
-@media (max-width: 600px) {
-    nav a {
-        display: inline-block;
-        margin: 7px;
-    }
-
-    section {
-        padding: 18px;
-    }
+@media(max-width:600px) {
+    section { margin: 12px; padding: 18px; }
+    nav a { margin: 7px; }
 }
 </style>
 </head>
@@ -136,22 +137,159 @@ footer a {
     <h1>ಶ್ರೀ ಗುರು ರಾಘವೇಂದ್ರ ಜ್ಯೋತಿಷ್ಯ</h1>
     <h1>Sri Guru Jyothishya</h1>
     <h3>Pandit Santhosh Bhatt</h3>
+    <p>Traditional Astrology Guidance and Consultation</p>
 </header>
 
 <nav>
     <a href="/">Home</a>
     <a href="/#about">About Us</a>
     <a href="/#services">Services</a>
-    <a href="/#success">Customer Success</a>
+    <a href="/#consultation">Consultation</a>
     <a href="/#contact">Contact</a>
 </nav>
 
-{{ content | safe }}
+<div class="hero">
+    <img src="/static/Gods.png"
+         alt="Sri Raghavendra Swamy and Lord Ganesha">
+    <h2>Welcome to Sri Guru Jyothishya</h2>
+    <h3>ಶ್ರೀ ಗುರು ಜ್ಯೋತಿಷ್ಯ ಸೇವೆಗೆ ಸ್ವಾಗತ</h3>
+    <p>Astrology consultation and traditional guidance by Pandit Santhosh Bhatt.</p>
+
+    <a class="button whatsapp"
+       href="https://wa.me/919901005534">
+       WhatsApp Consultation
+    </a>
+
+    <a class="button" href="tel:+919901005534">
+       Call Now
+    </a>
+</div>
+
+<section id="about">
+    <h2>About Us | ನಮ್ಮ ಬಗ್ಗೆ</h2>
+
+    <p>
+    Sri Guru Jyothishya provides traditional astrology
+    consultation and personal guidance by Pandit Santhosh Bhatt.
+    </p>
+
+    <p>
+    Our aim is to listen to your concerns and provide
+    guidance with care, respect and confidentiality.
+    </p>
+
+    <p>
+    ನಿಮ್ಮ ಜೀವನದ ವಿವಿಧ ಸಮಸ್ಯೆಗಳ ಕುರಿತು ಸಾಂಪ್ರದಾಯಿಕ
+    ಜ್ಯೋತಿಷ್ಯ ಮಾರ್ಗದರ್ಶನಕ್ಕಾಗಿ ನಮ್ಮನ್ನು ಸಂಪರ್ಕಿಸಿ.
+    </p>
+</section>
+
+<section id="services">
+    <h2>Our Services | ನಮ್ಮ ಸೇವೆಗಳು</h2>
+
+    <div class="service">
+        <h3>1. Love and Relationship Guidance</h3>
+        <p>ಪ್ರೀತಿ ಮತ್ತು ಸಂಬಂಧಗಳ ಸಮಸ್ಯೆಗಳಿಗೆ ಮಾರ್ಗದರ್ಶನ.</p>
+        <p>Traditional astrology consultation for relationship concerns.</p>
+    </div>
+
+    <div class="service">
+        <h3>2. Marriage Guidance</h3>
+        <p>ವಿವಾಹ ಮತ್ತು ಮದುವೆ ಸಂಬಂಧಿತ ಮಾರ್ಗದರ್ಶನ.</p>
+        <p>Consultation for marriage-related concerns.</p>
+    </div>
+
+    <div class="service">
+        <h3>3. Job and Career Guidance</h3>
+        <p>ಉದ್ಯೋಗ ಮತ್ತು ವೃತ್ತಿ ಸಂಬಂಧಿತ ಮಾರ್ಗದರ್ಶನ.</p>
+        <p>Traditional astrology guidance for career concerns.</p>
+    </div>
+
+    <div class="service">
+        <h3>4. Kundali Matching</h3>
+        <p>ಜಾತಕ ಹೊಂದಾಣಿಕೆ.</p>
+        <p>Kundali matching and traditional compatibility consultation.</p>
+    </div>
+
+    <div class="service">
+        <h3>5. Horoscope Reading</h3>
+        <p>ಜಾತಕ ಮತ್ತು ರಾಶಿ ಭವಿಷ್ಯ ವಿಶ್ಲೇಷಣೆ.</p>
+        <p>Personal horoscope reading and astrology consultation.</p>
+    </div>
+
+    <div class="service">
+        <h3>6. Family Guidance</h3>
+        <p>ಕುಟುಂಬ ಸಂಬಂಧಿತ ಸಮಸ್ಯೆಗಳಿಗೆ ಮಾರ್ಗದರ್ಶನ.</p>
+        <p>Traditional guidance for family-related concerns.</p>
+    </div>
+
+    <div class="service">
+        <h3>7. Money and Financial Concerns</h3>
+        <p>ಹಣಕಾಸು ಮತ್ತು ಆರ್ಥಿಕ ಸಮಸ್ಯೆಗಳ ಕುರಿತು ಮಾರ್ಗದರ್ಶನ.</p>
+        <p>Traditional astrology consultation for financial concerns.</p>
+    </div>
+
+</section>
+
+<section id="consultation">
+    <h2>Request Consultation | ಸಮಾಲೋಚನೆಗಾಗಿ ವಿನಂತಿಸಿ</h2>
+
+    <p>Fill in your details. Your enquiry will open in WhatsApp.</p>
+
+    <form action="/consultation" method="POST">
+
+        <label>Your Name</label>
+        <input type="text" name="name"
+               placeholder="Enter your name" required>
+
+        <label>Your Phone Number</label>
+        <input type="tel" name="phone"
+               placeholder="Enter your phone number" required>
+
+        <label>Select a Service</label>
+        <select name="service" required>
+            <option value="">Choose a service</option>
+            <option>Love and Relationship Guidance</option>
+            <option>Marriage Guidance</option>
+            <option>Job and Career Guidance</option>
+            <option>Kundali Matching</option>
+            <option>Horoscope Reading</option>
+            <option>Family Guidance</option>
+            <option>Money and Financial Concerns</option>
+        </select>
+
+        <label>Your Message</label>
+        <textarea name="message" rows="4"
+                  placeholder="Write your enquiry"></textarea>
+
+        <button class="button whatsapp" type="submit">
+            Request Consultation on WhatsApp
+        </button>
+
+    </form>
+</section>
+
+<section id="contact">
+    <h2>Contact Us | ಸಂಪರ್ಕಿಸಿ</h2>
+
+    <h3>Pandit Santhosh Bhatt</h3>
+
+    <p>Phone: 9901005534</p>
+
+    <a class="button whatsapp"
+       href="https://wa.me/919901005534">
+       WhatsApp Us
+    </a>
+
+    <a class="button" href="tel:+919901005534">
+       Call Us
+    </a>
+</section>
 
 <footer>
     <p>© 2026 Sri Guru Jyothishya</p>
-    <a href="/privacy">Privacy Policy</a>
-    |
+    <p>Traditional Astrology Consultation</p>
+    <a href="/privacy">Privacy Policy</a> |
     <a href="/terms">Terms & Conditions</a>
 </footer>
 
@@ -162,235 +300,59 @@ footer a {
 
 @app.route("/")
 def home():
+    return render_template_string(STYLE)
 
-    content = """
-    <section>
-        <h2>Welcome to Sri Guru Jyothishya</h2>
-        <h3>ಶ್ರೀ ಗುರು ಜ್ಯೋತಿಷ್ಯ ಸೇವೆಗೆ ಸ್ವಾಗತ</h3>
 
-        <p>
-            Get astrology guidance for your concerns
-            from Pandit Santhosh Bhatt.
-        </p>
+@app.route("/consultation", methods=["POST"])
+def consultation():
 
-        <p>
-            ನಿಮ್ಮ ಸಮಸ್ಯೆಗಳಿಗೆ ಪಂಡಿತ್ ಸಂತೋಷ್ ಭಟ್ ಅವರಿಂದ
-            ಜ್ಯೋತಿಷ್ಯ ಮಾರ್ಗದರ್ಶನ ಪಡೆಯಿರಿ.
-        </p>
+    name = request.form.get("name", "").strip()
+    phone = request.form.get("phone", "").strip()
+    service = request.form.get("service", "").strip()
+    message = request.form.get("message", "").strip()
 
-        <a class="button whatsapp"
-           href="https://wa.me/919901005534">
-           Chat on WhatsApp
-        </a>
+    if not name or not phone or not service:
+        return "Please fill in all required fields.", 400
 
-        <a class="button"
-           href="tel:+919901005534">
-           Call Now
-        </a>
-    </section>
+    enquiry = (
+        "Sri Guru Jyothishya - Consultation Request\n"
+        f"Name: {name}\n"
+        f"Phone: {phone}\n"
+        f"Service: {service}\n"
+        f"Message: {message}"
+    )
 
-    <section id="about">
-        <h2>About Us | ನಮ್ಮ ಬಗ್ಗೆ</h2>
-
-        <p>
-            Sri Guru Jyothishya offers astrology
-            consultations and traditional guidance
-            for people seeking clarity in life.
-        </p>
-
-        <p>
-            ಶ್ರೀ ಗುರು ಜ್ಯೋತಿಷ್ಯದ ಮೂಲಕ ಜೀವನದ ವಿವಿಧ
-            ಸಮಸ್ಯೆಗಳಿಗೆ ಸಾಂಪ್ರದಾಯಿಕ ಜ್ಯೋತಿಷ್ಯ
-            ಮಾರ್ಗದರ್ಶನ ನೀಡಲಾಗುತ್ತದೆ.
-        </p>
-
-        <p>
-            Our aim is to listen to your concerns
-            and provide guidance with care and respect.
-        </p>
-    </section>
-
-    <section id="services">
-        <h2>Our Services | ನಮ್ಮ ಸೇವೆಗಳು</h2>
-
-        <div class="service">
-            <h3>Love and Marriage Guidance</h3>
-            <h3>ಪ್ರೀತಿ ಮತ್ತು ವಿವಾಹ ಸಮಸ್ಯೆಗಳಿಗೆ ಮಾರ್ಗದರ್ಶನ</h3>
-            <p>Guidance for relationship and marriage concerns.</p>
-        </div>
-
-        <div class="service">
-            <h3>Family Guidance</h3>
-            <h3>ಕುಟುಂಬ ಸಮಸ್ಯೆಗಳಿಗೆ ಮಾರ್ಗದರ್ಶನ</h3>
-            <p>Consultation for family-related concerns.</p>
-        </div>
-
-        <div class="service">
-            <h3>Career Guidance</h3>
-            <h3>ಉದ್ಯೋಗ ಮತ್ತು ವೃತ್ತಿ ಮಾರ್ಗದರ್ಶನ</h3>
-            <p>Traditional astrology guidance for career concerns.</p>
-        </div>
-
-        <div class="service">
-            <h3>Astrology Consultation</h3>
-            <h3>ಜ್ಯೋತಿಷ್ಯ ಸಮಾಲೋಚನೆ</h3>
-            <p>Personal astrology consultation.</p>
-        </div>
-    </section>
-
-    <section id="success">
-        <h2>Customer Success Stories</h2>
-        <h2>ಗ್ರಾಹಕರ ಸಂತೋಷದ ಅನುಭವಗಳು</h2>
-
-        <div class="success-card">
-            <h2>🙏 1 Lakh+ People Helped</h2>
-
-            <p>
-                Santosh Guruji has helped more than
-                1 lakh people with their life problems
-                through astrology guidance.
-            </p>
-
-            <h2>🙏 1 ಲಕ್ಷಕ್ಕೂ ಹೆಚ್ಚು ಜನರಿಗೆ ಮಾರ್ಗದರ್ಶನ</h2>
-
-            <p>
-                ಸಂತೋಷ್ ಗುರುಜಿಯವರು ಜ್ಯೋತಿಷ್ಯ
-                ಮಾರ್ಗದರ್ಶನದ ಮೂಲಕ 1 ಲಕ್ಷಕ್ಕೂ ಹೆಚ್ಚು
-                ಜನರಿಗೆ ಅವರ ಜೀವನದ ಸಮಸ್ಯೆಗಳಲ್ಲಿ
-                ಸಹಾಯ ಮತ್ತು ಮಾರ್ಗದರ್ಶನ ನೀಡಿದ್ದಾರೆ.
-            </p>
-        </div>
-
-        <div class="success-card">
-            <h3>🙏 A Customer-Shared Experience</h3>
-            <h3>ಗ್ರಾಹಕರು ಹಂಚಿಕೊಂಡ ಅನುಭವ</h3>
-
-            <p>
-                A customer shared their experience of a
-                7-year relationship that faced difficulties
-                and a 6-month separation.
-            </p>
-
-            <p>
-                They shared that the relationship was
-                restored, both families agreed, and their
-                wedding is planned for December 2026.
-            </p>
-
-            <p>
-                <strong>Thank you, Santosh Guruji!</strong>
-            </p>
-
-            <p>
-                <em>Shared by a customer.</em>
-            </p>
-        </div>
-    </section>
-
-    <section id="contact">
-        <h2>Contact Us | ಸಂಪರ್ಕಿಸಿ</h2>
-
-        <p><strong>Pandit Santhosh Bhatt</strong></p>
-        <p>Phone: 9901005534</p>
-        <p>ಜ್ಯೋತಿಷ್ಯ ಸಲಹೆಗಾಗಿ ಸಂಪರ್ಕಿಸಿ.</p>
-
-        <a class="button whatsapp"
-           href="https://wa.me/919901005534">
-           WhatsApp Us
-        </a>
-
-        <a class="button"
-           href="tel:+919901005534">
-           Call Us
-        </a>
-    </section>
-    """
-
-    return render_template_string(STYLE, content=content)
+    return redirect(WHATSAPP + "?text=" + quote(enquiry))
 
 
 @app.route("/privacy")
 def privacy():
-
     content = """
     <section>
         <h2>Privacy Policy | ಗೌಪ್ಯತಾ ನೀತಿ</h2>
-
-        <p>
-            Sri Guru Jyothishya respects the privacy
-            of its visitors and customers.
-        </p>
-
-        <p>
-            ಶ್ರೀ ಗುರು ಜ್ಯೋತಿಷ್ಯವು ಗ್ರಾಹಕರ ಗೌಪ್ಯತೆಯನ್ನು
-            ಗೌರವಿಸುತ್ತದೆ.
-        </p>
-
-        <h3>Information We Collect</h3>
-        <p>
-            We may receive information such as your
-            name and phone number when you contact us
-            for a consultation.
-        </p>
-
-        <h3>How We Use Information</h3>
-        <p>
-            Information is used to respond to enquiries
-            and provide requested consultation services.
-        </p>
-
-        <h3>Information Sharing</h3>
-        <p>
-            We do not intentionally sell personal
-            information to others.
-        </p>
-
-        <h3>Contact</h3>
+        <p>We respect customer privacy.</p>
+        <p>Information submitted through the consultation form
+        is used to respond to enquiries.</p>
+        <p>When you submit the form, WhatsApp opens with your
+        enquiry details. You choose whether to send the message.</p>
         <p>Phone: 9901005534</p>
     </section>
     """
-
     return render_template_string(STYLE, content=content)
 
 
 @app.route("/terms")
 def terms():
-
     content = """
     <section>
         <h2>Terms & Conditions | ನಿಯಮಗಳು ಮತ್ತು ಷರತ್ತುಗಳು</h2>
-
-        <h3>Use of Services</h3>
-        <p>
-            By contacting Sri Guru Jyothishya,
-            you agree to use our consultation services
-            respectfully and lawfully.
-        </p>
-
-        <h3>Astrology Guidance</h3>
-        <p>
-            Astrology consultations are provided
-            for personal guidance and traditional
-            belief-based purposes.
-        </p>
-
-        <p>
-            Results are not guaranteed. Astrology
-            guidance should not replace professional
-            medical, legal or financial advice.
-        </p>
-
-        <h3>Communication</h3>
-        <p>
-            Customers can contact us by phone or
-            WhatsApp for enquiries.
-        </p>
-
-        <h3>Contact</h3>
+        <p>Astrology consultations are provided for traditional
+        and personal guidance purposes.</p>
+        <p>Results are not guaranteed. Astrology guidance should
+        not replace professional medical, legal or financial advice.</p>
         <p>Phone: 9901005534</p>
     </section>
     """
-
     return render_template_string(STYLE, content=content)
 
 
