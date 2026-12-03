@@ -29,7 +29,7 @@ body {
     font-family: Arial, sans-serif;
     color: #593600;
     background: #fff8e8;
-    background-image: url('/static/Gods.png');
+   
     background-size: cover;
     background-position: center;
     background-attachment: fixed;
